@@ -16,8 +16,8 @@ const NowBadge = () => {
   )
 }
 
-/** Second line of a card: “30 min · Doors open”. */
-const metaLine = (item, loc, lang) => [formatDuration(durationOf(item), lang), loc(item, 'subtitle')].filter(Boolean).join(' · ')
+/** Second line of a card: the length, e.g. “30 min” (the agenda shows no subtitles). */
+const metaLine = (item, loc, lang) => formatDuration(durationOf(item), lang)
 
 function MobileRow({ item, isNow, open, onToggle }) {
   const { loc, act, lang } = useT()
@@ -42,7 +42,6 @@ function MobileRow({ item, isNow, open, onToggle }) {
               {act(item.act)} · {formatDuration(durationOf(item), lang)}
             </span>
             <span className="sched-act__title">{loc(item, 'title')}</span>
-            {loc(item, 'subtitle') && <span className="sched-sub">{loc(item, 'subtitle')}</span>}
             {isNow && <NowBadge />}
           </span>
           <ChevronRight size={20} strokeWidth={1.8} aria-hidden="true" className={`c-${item.tone}`} />
