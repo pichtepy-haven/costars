@@ -155,14 +155,23 @@ export const setTextOverrides = (rows) => {
 const LangContext = createContext({ lang: 'en', setLang: () => {} })
 
 const readStored = () => {
+  // A link with ?lang=km or ?lang=en (e.g. the ticket bot's buttons) wins and is remembered
+  const q = new URLSearchParams(window.location.search).get('lang')
+  if (q === 'en' || q === 'km') {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, q)
+    } catch {
+      /* ignore */
+    }
+    return q
+  }
   try {
     const v = window.localStorage.getItem(STORAGE_KEY)
     if (v === 'en' || v === 'km') return v
   } catch {
     /* ignore */
   }
-  const q = new URLSearchParams(window.location.search).get('lang')
-  return q === 'km' ? 'km' : 'en'
+  return 'en'
 }
 
 export function LangProvider({ children }) {
