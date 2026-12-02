@@ -171,7 +171,6 @@ export default function Hero({ live }) {
         </div>
       </div>
       <div className="floor-glow" aria-hidden="true" />
-      <img className="hero__musicians" src="/images/brand/musicians.svg" alt="" aria-hidden="true" />
     </section>
   )
 }
