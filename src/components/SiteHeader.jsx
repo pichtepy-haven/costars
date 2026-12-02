@@ -45,6 +45,14 @@ function LangSegments() {
 export default function SiteHeader({ variant = 'home', backLabel, onBack, label, items = [], navItems = [] }) {
   const { t } = useT()
   const [open, setOpen] = useState(false)
+  // Once the page scrolls, a dark band fills the space above and beside the floating bar (styles.css).
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   const menuRef = useRef(null)
   const buttonRef = useRef(null)
 
@@ -82,7 +90,7 @@ export default function SiteHeader({ variant = 'home', backLabel, onBack, label,
 
   return (
     <>
-      <header className={`site-header site-header--${variant}`}>
+      <header className={`site-header site-header--${variant}${scrolled ? ' is-scrolled' : ''}`}>
         <div className="site-header__bar glass">
           {variant === 'sub' ? (
             <>
