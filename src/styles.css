@@ -320,6 +320,25 @@ strong, b, th,
   z-index: 40;
   pointer-events: none;
 }
+/* Band behind the floating bar while scrolling: page content never shows above or beside it. */
+.site-header { --hdr-top: 12px; --hdr-side: 12px; }
+.site-header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--hdr-top));
+  left: calc(-1 * var(--hdr-side));
+  right: calc(-1 * var(--hdr-side));
+  bottom: -16px;
+  background: linear-gradient(180deg, var(--night) 0%, var(--night) calc(100% - 24px), rgba(11, 7, 8, 0) 100%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.site-header.is-scrolled::before { opacity: 1; }
+@media (min-width: 960px) {
+  .site-header { --hdr-top: 20px; --hdr-side: 0px; }
+}
 .site-header__bar {
   pointer-events: auto;
   height: 56px;
