@@ -52,7 +52,6 @@ export default function ActHero({ act: item, number, count, countLabel, isNow })
       </span>
       <div className="wrap act-hero__inner">{text}</div>
       <div className="floor-glow" aria-hidden="true" />
-      <img className="act-hero__musicians" src="/images/brand/musicians.svg" alt="" aria-hidden="true" />
     </section>
   )
 }
