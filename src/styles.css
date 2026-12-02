@@ -741,8 +741,8 @@ a.chip:hover { border-color: var(--gold); color: var(--gold); }
 /* ================================================================== HOME */
 .hero {
   position: relative;
-  min-height: 850px;
-  padding: 104px 0 0;
+  min-height: 0;
+  padding: 104px 0 88px;
   box-sizing: border-box;
   overflow: hidden;
   display: flex;
@@ -1148,8 +1148,8 @@ a.hero-card--live:hover .now-mini__cta { color: var(--cream); }
 .act-hero--photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 7, 8, 0.75) 0%, rgba(11, 7, 8, 0.1) 22%, rgba(11, 7, 8, 0.15) 45%, rgba(11, 7, 8, 0.85) 75%, #0b0708 100%); }
 .act-hero__inner { position: relative; z-index: 2; padding-bottom: 26px; }
-.act-hero--stage { min-height: 560px; justify-content: flex-start; padding-top: 112px; box-sizing: border-box; }
-.act-hero--stage .act-hero__inner { padding-bottom: 180px; }
+.act-hero--stage { min-height: 480px; justify-content: flex-start; padding-top: 112px; box-sizing: border-box; }
+.act-hero--stage .act-hero__inner { padding-bottom: 72px; }
 .act-hero--crimson { background: radial-gradient(90% 60% at 80% 18%, rgba(255, 90, 95, 0.45) 0%, rgba(255, 90, 95, 0) 65%), radial-gradient(130% 70% at 50% 100%, rgba(129, 1, 2, 0.95) 0%, rgba(129, 1, 2, 0) 65%), var(--night); }
 .act-hero--champagne { background: radial-gradient(90% 60% at 80% 18%, rgba(230, 207, 166, 0.45) 0%, rgba(230, 207, 166, 0) 65%), radial-gradient(130% 70% at 50% 100%, rgba(84, 56, 30, 0.95) 0%, rgba(84, 56, 30, 0) 65%), var(--night); }
 .act-hero--gold { background: radial-gradient(90% 55% at 70% 30%, rgba(245, 181, 68, 0.42) 0%, rgba(245, 181, 68, 0) 65%), radial-gradient(130% 70% at 50% 100%, rgba(140, 76, 20, 0.9) 0%, rgba(140, 76, 20, 0) 65%), var(--night); }
@@ -1509,7 +1509,7 @@ a.hero-card--live:hover .now-mini__cta { color: var(--cream); }
   .sec-head > .swipe-hint { display: none; }
 
   /* hero */
-  .hero { min-height: 860px; padding-top: 128px; padding-bottom: 230px; }
+  .hero { min-height: 0; padding-top: 128px; padding-bottom: 112px; }
   .beam { top: -80px; width: 260px; height: 900px; filter: blur(8px); opacity: 0.42; }
   .beam.b1 { left: 4%; }
   .beam.b2 { left: 30%; }
@@ -1622,8 +1622,8 @@ a.hero-card--live:hover .now-mini__cta { color: var(--cream); }
   /* act pages */
   .act-hero--photo { min-height: 720px; }
   .act-hero__inner { padding-bottom: 56px; }
-  .act-hero--stage { min-height: 760px; padding-top: 160px; justify-content: flex-start; }
-  .act-hero--stage .act-hero__inner { padding-bottom: 260px; }
+  .act-hero--stage { min-height: 620px; padding-top: 160px; justify-content: flex-start; }
+  .act-hero--stage .act-hero__inner { padding-bottom: 112px; }
   .act-hero .beam { height: 900px; }
   .act-hero__numeral { right: 4%; top: 220px; font-size: clamp(220px, 26vw, 360px); }
   .act-hero__musicians { left: 50%; transform: translateX(-50%); width: min(820px, 64vw); }
