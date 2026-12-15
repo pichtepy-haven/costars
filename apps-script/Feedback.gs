@@ -48,7 +48,6 @@ const HEADERS = [
   'Enjoyed most',
   'Could improve',
   'Heard about us',
-  'Heard about us (other)',
   'Language',
   'Response ID',
 ]
@@ -99,8 +98,7 @@ function doPost(e) {
       again,
       noFormula(clean(data.enjoyed, 1500)),
       noFormula(clean(data.improve, 1500)),
-      sources.join(', '),
-      noFormula(clean(data.sourceOther, 120)),
+      heardAbout(sources, clean(data.sourceOther, 120)),
       data.lang === 'km' ? 'km' : 'en',
       id,
     ])
@@ -127,6 +125,11 @@ function clean(v, max) {
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
     .trim()
     .slice(0, max)
+}
+
+/** “facebook, other (Poster at AEON)”: what they typed for Other goes in brackets. */
+function heardAbout(sources, other) {
+  return noFormula(sources.map((s) => (s === 'other' && other ? `other (${other})` : s)).join(', '))
 }
 
 /** Text starting with = + - @ would be read as a formula by Sheets. */
