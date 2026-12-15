@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
  *   #/act/<agenda id>  act detail
  *   #/charity          charity & beneficiary page
  *   #/live             tonight, live: what is on stage now
+ *   #/feedback         attendee feedback form (after the show)
  * Hash URLs work on any static host (Vercel included) with no rewrite rules,
  * and survive refreshes and direct links.
  */
@@ -14,6 +15,7 @@ export const parseHash = (hash) => {
   if (parts[0] === 'act' && parts[1]) return { name: 'act', id: decodeURIComponent(parts[1]), key: `act/${parts[1]}` }
   if (parts[0] === 'charity') return { name: 'charity', key: 'charity' }
   if (parts[0] === 'live') return { name: 'live', key: 'live' }
+  if (parts[0] === 'feedback') return { name: 'feedback', key: 'feedback' }
   return { name: 'home', key: 'home' }
 }
 
@@ -22,6 +24,7 @@ export const hrefFor = {
   act: (id) => `#/act/${encodeURIComponent(id)}`,
   charity: () => '#/charity',
   live: () => '#/live',
+  feedback: () => '#/feedback',
 }
 
 const scrollMemory = new Map()
