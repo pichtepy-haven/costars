@@ -6,6 +6,7 @@ import ActView from './views/ActView.jsx'
 import CharityView from './views/CharityView.jsx'
 import LiveView from './views/LiveView.jsx'
 import NotFoundView from './views/NotFoundView.jsx'
+import FeedbackView from './views/FeedbackView.jsx'
 import { agenda, event, charity } from './data.js'
 import { DEFAULT_EXPANDED_ID } from './lib/config.js'
 import { useLiveState } from './lib/time.js'
@@ -80,6 +81,7 @@ export default function App({ contentVersion = 0 }) {
       act: act ? `${actLabel(act.act)}: ${loc(act, 'title')} | ${brand}` : '',
       charity: `${loc(charity, 'title')} | ${brand}`,
       live: `${t('live_now')} | ${brand}`,
+      feedback: `${t('fb_label')} | ${brand}`,
       missing: `${t('not_found_title')} | ${brand}`,
     }
     document.title = titles[view] || titles.home
@@ -90,6 +92,8 @@ export default function App({ contentVersion = 0 }) {
   // “Live now” appears on the day of the event.
   const eventDay = ['before-start', 'live', 'ended'].includes(live.phase)
   const onStage = live.phase === 'live'
+  // “Share your feedback” appears once the show is over.
+  const showFeedback = ['ended', 'after-day'].includes(live.phase) || view === 'feedback'
   const actDot = { gold: 'gold', crimson: 'crimson', champagne: 'champagne' }
 
   const menuItems = [
@@ -106,6 +110,9 @@ export default function App({ contentVersion = 0 }) {
       current: view === 'act' && act?.id === a.id,
     })),
     { key: 'charity', label: t('menu_charity'), sub: loc(charity.beneficiary, 'name'), dot: 'gold-soft', href: hrefFor.charity(), current: view === 'charity' },
+    ...(showFeedback
+      ? [{ key: 'feedback', label: t('fb_menu'), sub: t('fb_menu_sub'), dot: 'gold', href: hrefFor.feedback(), current: view === 'feedback' }]
+      : []),
     {
       key: 'help',
       label: t('nav_help'),
@@ -124,6 +131,7 @@ export default function App({ contentVersion = 0 }) {
     ...(eventDay ? [{ key: 'live', label: t('live_now'), href: hrefFor.live(), current: view === 'live', pulse: onStage }] : []),
     ...acts.map((a) => ({ key: a.id, label: actLabel(a.act), href: hrefFor.act(a.id), current: view === 'act' && act?.id === a.id })),
     { key: 'charity', label: t('nav_charity'), href: hrefFor.charity(), current: view === 'charity' },
+    ...(showFeedback ? [{ key: 'feedback', label: t('fb_label'), href: hrefFor.feedback(), current: view === 'feedback' }] : []),
   ]
 
   const backToGuide = (section) => {
@@ -156,6 +164,8 @@ export default function App({ contentVersion = 0 }) {
         />
       ) : view === 'charity' ? (
         <SiteHeader variant="sub" backLabel={t('back_guide')} label={loc(charity, 'title')} onBack={() => backToGuide('charity')} items={menuItems} navItems={navItems} />
+      ) : view === 'feedback' ? (
+        <SiteHeader variant="sub" backLabel={t('back_guide')} label={t('fb_label')} onBack={() => backToGuide('main')} items={menuItems} navItems={navItems} />
       ) : (
         <SiteHeader variant="home" items={menuItems} navItems={navItems} />
       )}
@@ -173,6 +183,7 @@ export default function App({ contentVersion = 0 }) {
         {view === 'act' && <ActView act={act} live={live} key={`${act.id}-${actIndex}`} />}
         {view === 'charity' && <CharityView />}
         {view === 'live' && <LiveView live={live} />}
+        {view === 'feedback' && <FeedbackView />}
         {view === 'missing' && <NotFoundView />}
       </main>
 

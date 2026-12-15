@@ -386,6 +386,28 @@ iPhone, the `jsqr` package (Apache-2.0), which is downloaded only on those phone
 
 ---
 
+## 6d. Attendee feedback form: `#/feedback`
+
+**https://costars-guide.vercel.app/#/feedback**: a short bilingual (English / ខ្មែរ) feedback form.
+Once the show is over, the home page's “Thank you for joining us” card gets a **Share your feedback**
+button and the menu gets a **Share your feedback** item (both hidden before the event).
+
+Questions: 1–5 ratings (overall, each act, organization, venue, check-in, information before the
+event, this guide), how likely they are to come again (1–5), what they enjoyed most, what to improve,
+and how they heard about CoStars. Questions 1 and 2 are required. No names or contact details are asked.
+All wording is in `src/i18n.jsx` (`fb_…` keys) and can be changed from the Sheet's **Text** tab.
+
+Answers are saved as rows in the **Feedback** tab of the content Sheet, by the Apps Script in
+`apps-script/Feedback.gs` (instructions at the top of that file). Its Web app URL goes in
+`src/lib/config.js` → `FEEDBACK_URL`. Until it is set, the form says it isn't open yet.
+Note: the content Sheet is viewable by anyone with its link, so the Feedback tab is too. To keep
+answers private, set `RESPONSES_SHEET_ID` in the script to a separate, unshared spreadsheet.
+
+Testing on your computer: `npm run dev`, then open
+`http://localhost:5173/?api=<a test /exec address>&now=2026-12-06T10:00#/feedback`.
+
+---
+
 ## 7. Quality notes
 
 - **Mobile-first:** checked at 320, 375, 390, 768 and 1280 px wide with no horizontal scrolling.
