@@ -121,6 +121,10 @@ function ThankYou() {
     <div className="hero-card glass">
       <span className="eyebrow eyebrow--gold">{t('thank_you_title')}</span>
       <p className="hero-card__text">{t('thank_you_text')}</p>
+      <a className="btn btn--gold hero-card__cta" href={hrefFor.feedback()}>
+        {t('fb_cta')}
+        <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
+      </a>
       <Venue />
     </div>
   )
