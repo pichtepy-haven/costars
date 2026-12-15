@@ -33,7 +33,6 @@ const RATINGS = [
   ['overall', 'Overall experience'],
   ['act1', 'Act I'],
   ['act2', 'Act II'],
-  ['act3', 'Act III'],
   ['organization', 'Organization'],
   ['venue', 'Venue & atmosphere'],
   ['checkin', 'Registration & check-in'],
